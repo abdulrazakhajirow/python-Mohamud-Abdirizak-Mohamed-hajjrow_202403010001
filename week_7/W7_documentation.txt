@@ -1,0 +1,65 @@
+WEEK 7 - TUTORIAL 7 : FoodExpress Order System
+==============================================
+
+1. COMPLETED TEMPLATE
+---------------------
+main.py
+    from food_order import calculate_total
+    total = calculate_total(price, quantity)
+
+food_order.py
+    def calculate_total(price, quantity):
+        (validation of price and quantity)
+        return price * quantity
+
+test_food_order.py
+    test_order1           food_order(10, 2)  == 20
+    test_order2           food_order(15, 2)  == 30
+    test_order3           food_order(25, 4)  == 100
+    test_order4           food_order(10, 1)  == 10
+    test_invalid_price    food_order(-5, 2)  == "invalid price"
+    test_invalid_quantity food_order(10, 0)  == "invalid quantity"
+
+Note: the template names the function calculate_total, but the test calls
+food_order(...). food_order.py sets  food_order = calculate_total  so both
+names work.
+
+
+2. BUGS FOUND IN main.py (testing the original program)
+-------------------------------------------------------
+Bug 1 - Program crashes on non-numeric input
+    Test:   Price (RM): abc
+    Result: ValueError: could not convert string to float: 'abc'
+    Same for Quantity: 2.5 or "two" -> int() raises ValueError.
+    Cause:  float(input()) and int(input()) have no error handling.
+
+Bug 2 - Invalid orders are accepted
+    Test:   Price (RM): -10   Quantity: 2   -> "Total Payment = RM -20.00"
+    Test:   Price (RM): 10    Quantity: 0   -> "Total Payment = RM 0.00"
+    Cause:  No check that price and quantity are greater than 0.
+
+Bug 3 - Crash when the total is an error message
+    Once calculate_total returns "invalid price"/"invalid quantity",
+    f"{total:.2f}" raises ValueError because a string can't be formatted
+    with :.2f.
+
+
+3. DEBUGGING / FIXES
+--------------------
+food_order.py
+    - Price must be a number > 0, otherwise return "invalid price".
+    - Quantity must be a whole number > 0, otherwise return "invalid quantity".
+
+main.py
+    - Wrapped the input lines in try/except ValueError and print a friendly
+      message instead of crashing.
+    - If calculate_total returns an error message, print
+      "Order rejected: <message>" instead of formatting it as money.
+
+
+4. TESTING WITH PYTEST
+----------------------
+    pip install pytest
+    pytest
+
+Result: all tests in test_food_order.py pass (6 passed).
